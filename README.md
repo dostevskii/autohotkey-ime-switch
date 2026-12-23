@@ -109,6 +109,8 @@ Compiled `.exe` files and task backups are kept locally and not committed.
 .\Install_AutoHotkey_CapsLock_Task.ps1
 ```
 
+The task runs the `.exe` with administrator rights, so keep it in a protected folder such as `C:\Program Files`. If other programs can replace the file, they gain those rights too.
+
 ## Known limitations
 
 - `Install_AutoHotkey_CapsLock_Task.ps1` registers the task for the current user and expects the compiled `.exe` in the same folder as the script.
@@ -220,6 +222,8 @@ docs/images/                          # README 그림 (hero.svg가 hero.png의 �
 # 로그온 예약 작업 등록 (관리자 권한)
 .\Install_AutoHotkey_CapsLock_Task.ps1
 ```
+
+예약 작업은 `.exe`를 관리자 권한으로 실행합니다. `C:\Program Files`처럼 보호된 폴더에 두세요. 다른 프로그램이 파일을 바꿔치기할 수 있으면 그 프로그램도 관리자 권한을 얻게 됩니다.
 
 ## 알려진 제한 사항
 
