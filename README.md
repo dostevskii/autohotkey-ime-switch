@@ -1,8 +1,10 @@
 <div align="center">
 
-# autohotkey-ime-switch
+# 캡스락 한영키
 
-**caps lock as the korean/english key**
+**capslock-hanyoung — caps lock as the korean/english key**
+
+캡스락을 짧게 누르면 한/영, 길게 누르면 캡스락 · [한국어 설명](#한국어)
 
 AutoHotkey v2 script for Windows: a short Caps Lock press toggles the Korean IME,<br>
 a long press toggles Caps Lock, and creative apps snap back to English when the mouse moves.
@@ -11,12 +13,12 @@ a long press toggles Caps Lock, and creative apps snap back to English when the 
 
 ---
 
-![autohotkey-ime-switch — short press toggles Korean/English, long press toggles Caps Lock, moving the mouse in a creative app returns to English](docs/images/hero.png)
+![캡스락 한영키 — short press toggles Korean/English, long press toggles Caps Lock, moving the mouse in a creative app returns to English](docs/images/hero.png)
 
 > [!WARNING]
 > **Do not use the previous version of Microsoft IME.** Turn off "Previous version of Microsoft IME" in the Windows IME settings before running this script.
 
-## What is autohotkey-ime-switch?
+## What is capslock-hanyoung?
 
 A small AutoHotkey v2 script that starts at logon through a scheduled task. It turns Caps Lock into the Korean/English (한/영) key, so the key you press most for switching input sits under your left pinky.
 
@@ -130,7 +132,7 @@ The task runs the `.exe` with administrator rights, so keep it in a protected fo
 > [!WARNING]
 > **이전 버전의 Microsoft IME 사용 금지.** 이 스크립트를 쓰기 전에 Windows 입력기 설정에서 "이전 버전의 Microsoft IME"를 꺼야 합니다.
 
-## autohotkey-ime-switch는?
+## 캡스락 한영키란?
 
 Windows용 AutoHotkey v2 스크립트입니다. 로그온할 때 예약 작업으로 시작되며, Caps Lock을 한/영 키로 바꿔 줍니다.
 
