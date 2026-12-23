@@ -9,6 +9,8 @@
 AutoHotkey v2 script for Windows: a short Caps Lock press toggles the Korean IME,<br>
 a long press toggles Caps Lock, and creative apps snap back to English when the mouse moves.
 
+**[▶ 다운로드 / Download — capslock-hanyoung.exe](https://github.com/dostevskii/capslock-hanyoung/releases/latest/download/capslock-hanyoung.exe)**
+
 </div>
 
 ---
@@ -98,9 +100,17 @@ Install_AutoHotkey_CapsLock_Task.ps1  # registers the "AutoHotkey CapsLock IME" 
 docs/images/                          # README illustration (hero.svg is the source of hero.png)
 ```
 
-Compiled `.exe` files and task backups are kept locally and not committed.
+Compiled `.exe` files are not committed; the latest one is on the [Releases page](https://github.com/dostevskii/capslock-hanyoung/releases/latest).
 
 ## Getting started
+
+1. Download [`capslock-hanyoung.exe`](https://github.com/dostevskii/capslock-hanyoung/releases/latest/download/capslock-hanyoung.exe) (64-bit Windows, AutoHotkey not required).
+2. Double-click it. The file is unsigned, so SmartScreen may ask you to choose **More info → Run anyway**.
+3. To start it at logon, press `Win`+`R`, enter `shell:startup`, and put a shortcut to the `.exe` in that folder.
+
+To quit, right-click the green **H** tray icon and choose **Exit**. To use the key in administrator windows, run the `.exe` as administrator.
+
+### Build it yourself
 
 ```powershell
 # compile
@@ -212,9 +222,17 @@ Install_AutoHotkey_CapsLock_Task.ps1  # "AutoHotkey CapsLock IME" 예약 작업 
 docs/images/                          # README 그림 (hero.svg가 hero.png의 원본)
 ```
 
-컴파일된 `.exe`와 예약 작업 백업은 PC에만 두고 올리지 않습니다.
+컴파일된 `.exe`는 저장소에 넣지 않고 [릴리스 페이지](https://github.com/dostevskii/capslock-hanyoung/releases/latest)에 올립니다.
 
 ## 시작하기
+
+1. [`capslock-hanyoung.exe`](https://github.com/dostevskii/capslock-hanyoung/releases/latest/download/capslock-hanyoung.exe)를 받습니다(64비트 Windows용, AutoHotkey 설치 불필요).
+2. 더블클릭하면 바로 동작합니다. 서명이 없는 파일이라 "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요.
+3. 로그인할 때 자동으로 켜려면 `Win`+`R`에 `shell:startup`을 입력하고, 열린 폴더에 exe의 바로 가기를 넣으세요.
+
+끄려면 작업 표시줄 오른쪽의 초록색 **H** 아이콘을 오른쪽 클릭하고 **Exit**를 누릅니다. 관리자 권한으로 연 창에서도 쓰려면 exe를 관리자 권한으로 실행하세요.
+
+### 직접 빌드하기
 
 ```powershell
 # 컴파일
