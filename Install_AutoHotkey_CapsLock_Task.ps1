@@ -72,7 +72,8 @@ Start-ScheduledTask -TaskName $taskName
 Start-Sleep -Seconds 2
 
 $taskInfo = Get-ScheduledTaskInfo -TaskName $taskName
-if ($taskInfo.LastTaskResult -ne 0) {
+# 267009(0x41301) = 실행 중. 스크립트가 계속 켜져 있으므로 정상이다.
+if ($taskInfo.LastTaskResult -notin 0, 267009) {
     throw "예약 작업 실행 결과가 정상이 아닙니다: $($taskInfo.LastTaskResult)"
 }
 
