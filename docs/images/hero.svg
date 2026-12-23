@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" font-family="Pretendard, Inter, 'Segoe UI', 'Malgun Gothic', sans-serif">
+  <rect width="1440" height="720" fill="#EDEDEA"/>
+
+  <!-- key -->
+  <rect x="112" y="238" width="320" height="236" rx="34" fill="#C9C9C4"/>
+  <rect x="112" y="222" width="320" height="232" rx="34" fill="#FFFFFF"/>
+  <circle cx="392" cy="262" r="8" fill="#22B566"/>
+  <text x="148" y="418" font-size="34" font-weight="600" fill="#161616">Caps Lock</text>
+
+  <!-- 0.4 s threshold: 0 s = 560, 0.4 s = 800 -->
+  <text x="800" y="128" font-size="24" font-weight="600" fill="#161616" text-anchor="middle">0.4 s</text>
+  <line x1="800" y1="146" x2="800" y2="436" stroke="#161616" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+
+  <!-- short press -->
+  <text x="560" y="184" font-size="22" fill="#6B6B66">Short press</text>
+  <rect x="560" y="204" width="128" height="52" rx="26" fill="#161616"/>
+  <text x="1080" y="247" font-size="50" font-weight="700" fill="#161616">한 ⇄ A</text>
+
+  <!-- long press -->
+  <text x="560" y="342" font-size="22" fill="#6B6B66">Long press</text>
+  <path d="M586 362H800V414H586A26 26 0 0 1 586 362Z" fill="#161616"/>
+  <path d="M800 362H974A26 26 0 0 1 974 414H800Z" fill="#22B566"/>
+  <text x="1080" y="402" font-size="40" font-weight="700" fill="#161616">Caps Lock</text>
+
+  <line x1="560" y1="478" x2="1328" y2="478" stroke="#CFCFCA" stroke-width="2"/>
+
+  <!-- mouse move -->
+  <text x="560" y="532" font-size="22" fill="#6B6B66">Mouse moves in a creative app</text>
+  <path d="M566 600C640 540 700 632 780 590S900 560 962 580" fill="none" stroke="#161616" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
+  <path d="M972 566V608L982 599L989 615L997 611L990 596H1003Z" fill="#161616"/>
+  <text x="1080" y="606" font-size="50" font-weight="700" fill="#161616">한 → A</text>
+</svg>

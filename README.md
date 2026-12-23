@@ -11,11 +11,15 @@ a long press toggles Caps Lock, and creative apps snap back to English when the 
 
 ---
 
+![autohotkey-ime-switch — short press toggles Korean/English, long press toggles Caps Lock, moving the mouse in a creative app returns to English](docs/images/hero.png)
+
 ## What is autohotkey-ime-switch?
 
-A small AutoHotkey v2 script that runs elevated at logon through a scheduled task. It turns Caps Lock into the Korean/English (한/영) key, so the key you press most for switching input sits under your left pinky.
+A small AutoHotkey v2 script that starts at logon through a scheduled task. It turns Caps Lock into the Korean/English (한/영) key, so the key you press most for switching input sits under your left pinky.
 
 It also watches a fixed list of creative apps (Photoshop, Illustrator, Premiere Pro, After Effects, Lightroom Classic, Clip Studio Paint). In those apps, single-key shortcuts break while the IME is in Korean mode, so the script switches back to English as soon as the mouse moves.
+
+It runs elevated so that the key also works in administrator terminals.
 
 ## Features
 
@@ -23,6 +27,38 @@ It also watches a fixed list of creative apps (Photoshop, Illustrator, Premiere 
 - **Long press (≥ 0.4 s)** — toggles Caps Lock, once per press.
 - **Auto-English in creative apps** — on every mouse move (checked every 20 ms), if the active window class is on the list and the IME is in Korean mode, the script sends 한/영 once.
 - **Works with both Microsoft Korean IMEs** — since Ver2.3 the Korean/English check reads the conversion mode instead of the open status (see below).
+
+## Controls
+
+There is no window or settings screen — Caps Lock and the mouse are the interface:
+
+| Input | Result |
+|---|---|
+| Caps Lock, released within 0.4 s | Korean ⇄ English, on release |
+| Caps Lock, held for 0.4 s | Caps Lock on/off, while the key is still down |
+| Mouse move while a listed app is active | Korean → English; nothing happens if it is already English |
+
+## How auto-English decides
+
+```mermaid
+flowchart LR
+  T["Every 20 ms"] --> M{"Mouse moved?"}
+  M -- yes --> C{"Listed app active?"}
+  C -- yes --> K{"IME in Korean?"}
+  K -- yes --> S["Send 한/영"]
+```
+
+Any "no" ends the check until the next tick. Apps are matched by window class:
+
+| App | Window class |
+|---|---|
+| Photoshop | `Photoshop` |
+| Illustrator | `illustrator` |
+| Premiere Pro | `Premiere Pro` |
+| After Effects 25.6 | `AE_CApplication_25.6` |
+| Lightroom Classic | `AgWinMainFrame` |
+| Clip Studio Paint | `742DEA58-ED6B-4402-BC11-20DFC6D08040` |
+| Apps built with GTK | `gdkWindowToplevel` |
 
 ## How the IME state is read
 
@@ -54,6 +90,7 @@ Each version is also a git tag (`v1.0`, `v2.0` … `v2.3`).
 ```
 Switch_AutoEN*.ahk                    # one file per version
 Install_AutoHotkey_CapsLock_Task.ps1  # registers the "AutoHotkey CapsLock IME" task (points to Ver2.3)
+docs/images/                          # README illustration (hero.svg is the source of hero.png)
 ```
 
 Compiled `.exe` files and task backups are kept locally and not committed.
@@ -81,9 +118,11 @@ Compiled `.exe` files and task backups are kept locally and not committed.
 
 ## autohotkey-ime-switch는?
 
-Windows용 AutoHotkey v2 스크립트입니다. 로그온할 때 예약 작업으로 관리자 권한으로 실행되며, Caps Lock을 한/영 키로 바꿔 줍니다.
+Windows용 AutoHotkey v2 스크립트입니다. 로그온할 때 예약 작업으로 시작되며, Caps Lock을 한/영 키로 바꿔 줍니다.
 
 또 정해진 그래픽 프로그램(Photoshop, Illustrator, Premiere Pro, After Effects, Lightroom Classic, 클립 스튜디오)을 지켜봅니다. 이 프로그램들은 한글 상태에서 단축키가 먹지 않기 때문에, 마우스가 움직이면 바로 영문으로 되돌립니다.
+
+관리자 권한으로 연 터미널에서도 키가 듣도록 관리자 권한으로 실행합니다.
 
 ## 기능
 
@@ -91,6 +130,38 @@ Windows용 AutoHotkey v2 스크립트입니다. 로그온할 때 예약 작업�
 - **길게 누르기 (0.4초 이상)** — Caps Lock을 켜고 끕니다. 한 번 누를 때 한 번만 바뀝니다.
 - **그래픽 프로그램 자동 영문** — 20ms마다 마우스 이동을 확인하고, 활성 창이 목록에 있고 한글 상태이면 한/영을 한 번 보냅니다.
 - **두 Microsoft 한글 입력기 모두 지원** — Ver2.3부터 한/영 판정에 열림 상태 대신 변환 모드를 읽습니다(아래 참고).
+
+## 조작 방법
+
+창이나 설정 화면이 없습니다. Caps Lock과 마우스가 곧 인터페이스입니다:
+
+| 조작 | 동작 |
+|---|---|
+| Caps Lock을 0.4초 안에 뗌 | 한글 ⇄ 영문 (뗄 때 바뀜) |
+| Caps Lock을 0.4초 누르고 있음 | Caps Lock 켜기/끄기 (누르고 있는 동안 바뀜) |
+| 목록에 있는 프로그램에서 마우스 이동 | 한글 → 영문. 이미 영문이면 아무 일도 없음 |
+
+## 자동 영문이 판단하는 순서
+
+```mermaid
+flowchart LR
+  T["20ms마다"] --> M{"마우스가 움직였나?"}
+  M -- 예 --> C{"목록의 프로그램인가?"}
+  C -- 예 --> K{"한글 상태인가?"}
+  K -- 예 --> S["한/영 전송"]
+```
+
+하나라도 "아니오"면 다음 확인 때까지 아무것도 하지 않습니다. 프로그램은 창 클래스로 찾습니다:
+
+| 프로그램 | 창 클래스 |
+|---|---|
+| Photoshop | `Photoshop` |
+| Illustrator | `illustrator` |
+| Premiere Pro | `Premiere Pro` |
+| After Effects 25.6 | `AE_CApplication_25.6` |
+| Lightroom Classic | `AgWinMainFrame` |
+| Clip Studio Paint | `742DEA58-ED6B-4402-BC11-20DFC6D08040` |
+| GTK로 만든 프로그램 | `gdkWindowToplevel` |
 
 ## 입력기 상태를 읽는 방법
 
@@ -122,6 +193,7 @@ Windows용 AutoHotkey v2 스크립트입니다. 로그온할 때 예약 작업�
 ```
 Switch_AutoEN*.ahk                    # 버전마다 파일 하나
 Install_AutoHotkey_CapsLock_Task.ps1  # "AutoHotkey CapsLock IME" 예약 작업 등록 (Ver2.3 기준)
+docs/images/                          # README 그림 (hero.svg가 hero.png의 원본)
 ```
 
 컴파일된 `.exe`와 예약 작업 백업은 PC에만 두고 올리지 않습니다.
