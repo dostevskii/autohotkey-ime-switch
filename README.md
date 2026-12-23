@@ -115,6 +115,12 @@ Compiled `.exe` files and task backups are kept locally and not committed.
 - The app list is matched by window class. `AE_CApplication_25.6` matches one After Effects version only.
 - Korean/English state is still kept per window by Windows; the script does not sync it across windows.
 
+## License
+
+© 2026 황보정 / FRAMEWORKS
+
+[GNU General Public License v3.0 only](LICENSE) — covers every version in this repository, including the earlier tags. You may use, change and share it; if you distribute a modified version, publish its source under the same license. There is no warranty.
+
 ---
 
 # 한국어
@@ -221,10 +227,16 @@ docs/images/                          # README 그림 (hero.svg가 hero.png의 �
 - 프로그램 목록은 창 클래스로 찾습니다. `AE_CApplication_25.6`은 After Effects 한 버전에만 맞습니다.
 - 한/영 상태는 Windows가 창마다 따로 기억합니다. 스크립트는 창 사이의 한/영을 맞춰 주지 않습니다.
 
+## 라이선스
+
+© 2026 황보정 / FRAMEWORKS
+
+[GNU General Public License v3.0](LICENSE)(이 버전만) — 이전 태그를 포함해 이 저장소의 모든 버전에 적용됩니다. 자유롭게 쓰고 고치고 나눌 수 있으며, 고친 버전을 배포할 때는 같은 라이선스로 소스를 공개해야 합니다. 보증은 없습니다.
+
 ---
 
 <div align="center">
 
-© 2026 FRAMEWORKS · producer@frwks.studio · All rights reserved.
+© 2026 FRAMEWORKS · producer@frwks.studio · GPL-3.0-only
 
 </div>
