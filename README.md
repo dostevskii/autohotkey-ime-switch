@@ -53,7 +53,7 @@ Each version is also a git tag (`v1.0`, `v2.0` … `v2.3`).
 
 ```
 Switch_AutoEN*.ahk                    # one file per version
-Install_AutoHotkey_CapsLock_Task.ps1  # registers the "AutoHotkey CapsLock IME" task (written for Ver2.2)
+Install_AutoHotkey_CapsLock_Task.ps1  # registers the "AutoHotkey CapsLock IME" task (points to Ver2.3)
 ```
 
 Compiled `.exe` files and task backups are kept locally and not committed.
@@ -71,7 +71,7 @@ Compiled `.exe` files and task backups are kept locally and not committed.
 
 ## Known limitations
 
-- `Install_AutoHotkey_CapsLock_Task.ps1` still points to the Ver2.2 `.exe` and a fixed user/PC name. The live task was switched to Ver2.3 by hand.
+- `Install_AutoHotkey_CapsLock_Task.ps1` uses a fixed user/PC name and folder; edit the paths at the top to use it on another PC.
 - The app list is matched by window class. `AE_CApplication_25.6` matches one After Effects version only.
 - Korean/English state is still kept per window by Windows; the script does not sync it across windows.
 
@@ -121,7 +121,7 @@ Windows용 AutoHotkey v2 스크립트입니다. 로그온할 때 예약 작업�
 
 ```
 Switch_AutoEN*.ahk                    # 버전마다 파일 하나
-Install_AutoHotkey_CapsLock_Task.ps1  # "AutoHotkey CapsLock IME" 예약 작업 등록 (Ver2.2 기준)
+Install_AutoHotkey_CapsLock_Task.ps1  # "AutoHotkey CapsLock IME" 예약 작업 등록 (Ver2.3 기준)
 ```
 
 컴파일된 `.exe`와 예약 작업 백업은 PC에만 두고 올리지 않습니다.
@@ -139,7 +139,7 @@ Install_AutoHotkey_CapsLock_Task.ps1  # "AutoHotkey CapsLock IME" 예약 작업 
 
 ## 알려진 제한 사항
 
-- `Install_AutoHotkey_CapsLock_Task.ps1`은 아직 Ver2.2 `.exe`와 고정된 사용자/PC 이름을 가리킵니다. 실제 예약 작업은 직접 Ver2.3으로 바꿨습니다.
+- `Install_AutoHotkey_CapsLock_Task.ps1`에는 사용자/PC 이름과 폴더가 고정되어 있습니다. 다른 PC에서 쓰려면 맨 위의 경로를 고쳐야 합니다.
 - 프로그램 목록은 창 클래스로 찾습니다. `AE_CApplication_25.6`은 After Effects 한 버전에만 맞습니다.
 - 한/영 상태는 Windows가 창마다 따로 기억합니다. 스크립트는 창 사이의 한/영을 맞춰 주지 않습니다.
 

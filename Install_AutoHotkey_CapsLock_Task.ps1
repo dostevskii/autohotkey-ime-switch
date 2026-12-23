@@ -1,11 +1,11 @@
 $ErrorActionPreference = 'Stop'
 
 $taskName = 'AutoHotkey CapsLock IME'
-$exePath = "$PSScriptRoot\Switch_AutoEN_By_John_Ver2.2.exe"
+$exePath = "$PSScriptRoot\Switch_AutoEN_By_John_Ver2.3.exe"
 $workDir = "$PSScriptRoot"
-$startupPath = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Switch_AutoEN_By_John_Ver2.2.exe.lnk"
+$startupPath = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Switch_AutoEN_By_John_Ver2.3.exe.lnk"
 $backupDir = "$PSScriptRoot\StartupShortcutBackup"
-$backupPath = Join-Path $backupDir 'Switch_AutoEN_By_John_Ver2.2.exe.lnk'
+$backupPath = Join-Path $backupDir 'Switch_AutoEN_By_John_Ver2.3.exe.lnk'
 $userId = "$env:USERDOMAIN\$env:USERNAME"
 
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -58,7 +58,7 @@ if (Test-Path -LiteralPath $startupPath -PathType Leaf) {
 
     if (Test-Path -LiteralPath $backupPath) {
         $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-        $backupPath = Join-Path $backupDir "Switch_AutoEN_By_John_Ver2.2.exe.$timestamp.lnk"
+        $backupPath = Join-Path $backupDir "Switch_AutoEN_By_John_Ver2.3.exe.$timestamp.lnk"
     }
 
     Move-Item -LiteralPath $startupPath -Destination $backupPath
