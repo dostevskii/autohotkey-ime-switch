@@ -111,7 +111,7 @@ Compiled `.exe` files and task backups are kept locally and not committed.
 
 ## Known limitations
 
-- `Install_AutoHotkey_CapsLock_Task.ps1` uses a fixed user/PC name and folder; edit the paths at the top to use it on another PC.
+- `Install_AutoHotkey_CapsLock_Task.ps1` registers the task for the current user and expects the compiled `.exe` in the same folder as the script.
 - The app list is matched by window class. `AE_CApplication_25.6` matches one After Effects version only.
 - Korean/English state is still kept per window by Windows; the script does not sync it across windows.
 
@@ -223,7 +223,7 @@ docs/images/                          # README 그림 (hero.svg가 hero.png의 �
 
 ## 알려진 제한 사항
 
-- `Install_AutoHotkey_CapsLock_Task.ps1`에는 사용자/PC 이름과 폴더가 고정되어 있습니다. 다른 PC에서 쓰려면 맨 위의 경로를 고쳐야 합니다.
+- `Install_AutoHotkey_CapsLock_Task.ps1`은 지금 로그인한 사용자로 예약 작업을 등록하며, 컴파일한 `.exe`가 스크립트와 같은 폴더에 있어야 합니다.
 - 프로그램 목록은 창 클래스로 찾습니다. `AE_CApplication_25.6`은 After Effects 한 버전에만 맞습니다.
 - 한/영 상태는 Windows가 창마다 따로 기억합니다. 스크립트는 창 사이의 한/영을 맞춰 주지 않습니다.
 
