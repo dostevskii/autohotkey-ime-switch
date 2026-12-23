@@ -9,7 +9,7 @@
 AutoHotkey v2 script for Windows: a short Caps Lock press toggles the Korean IME,<br>
 a long press toggles Caps Lock, and creative apps snap back to English when the mouse moves.
 
-**[▶ 다운로드 / Download — capslock-hanyoung.exe](https://github.com/dostevskii/capslock-hanyoung/releases/latest/download/capslock-hanyoung.exe)**
+**[▶ 다운로드 / Download — capslock-hanyoung-v2.3.exe](https://github.com/dostevskii/capslock-hanyoung/releases/download/v2.3/capslock-hanyoung-v2.3.exe)**
 
 </div>
 
@@ -104,7 +104,7 @@ Compiled `.exe` files are not committed; the latest one is on the [Releases page
 
 ## Getting started
 
-1. Download [`capslock-hanyoung.exe`](https://github.com/dostevskii/capslock-hanyoung/releases/latest/download/capslock-hanyoung.exe) (64-bit Windows, AutoHotkey not required).
+1. Download [`capslock-hanyoung-v2.3.exe`](https://github.com/dostevskii/capslock-hanyoung/releases/download/v2.3/capslock-hanyoung-v2.3.exe) (64-bit Windows, AutoHotkey not required).
 2. Double-click it. The file is unsigned, so SmartScreen may ask you to choose **More info → Run anyway**.
 3. To start it at logon, press `Win`+`R`, enter `shell:startup`, and put a shortcut to the `.exe` in that folder.
 
@@ -226,7 +226,7 @@ docs/images/                          # README 그림 (hero.svg가 hero.png의 �
 
 ## 시작하기
 
-1. [`capslock-hanyoung.exe`](https://github.com/dostevskii/capslock-hanyoung/releases/latest/download/capslock-hanyoung.exe)를 받습니다(64비트 Windows용, AutoHotkey 설치 불필요).
+1. [`capslock-hanyoung-v2.3.exe`](https://github.com/dostevskii/capslock-hanyoung/releases/download/v2.3/capslock-hanyoung-v2.3.exe)를 받습니다(64비트 Windows용, AutoHotkey 설치 불필요).
 2. 더블클릭하면 바로 동작합니다. 서명이 없는 파일이라 "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요.
 3. 로그인할 때 자동으로 켜려면 `Win`+`R`에 `shell:startup`을 입력하고, 열린 폴더에 exe의 바로 가기를 넣으세요.
 
