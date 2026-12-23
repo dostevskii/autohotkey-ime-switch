@@ -13,6 +13,9 @@ a long press toggles Caps Lock, and creative apps snap back to English when the 
 
 ![autohotkey-ime-switch — short press toggles Korean/English, long press toggles Caps Lock, moving the mouse in a creative app returns to English](docs/images/hero.png)
 
+> [!WARNING]
+> **Do not use the previous version of Microsoft IME.** Turn off "Previous version of Microsoft IME" in the Windows IME settings before running this script.
+
 ## What is autohotkey-ime-switch?
 
 A small AutoHotkey v2 script that starts at logon through a scheduled task. It turns Caps Lock into the Korean/English (한/영) key, so the key you press most for switching input sits under your left pinky.
@@ -26,7 +29,7 @@ It runs elevated so that the key also works in administrator terminals.
 - **Short press (< 0.4 s)** — sends `VK_HANGUL` with the extended scan code `E0 38` (`{vk15sc138}`) through `SendEvent`, the closest match to the physical 한/영 key. Works in Windows Terminal as well.
 - **Long press (≥ 0.4 s)** — toggles Caps Lock, once per press.
 - **Auto-English in creative apps** — on every mouse move (checked every 20 ms), if the active window class is on the list and the IME is in Korean mode, the script sends 한/영 once.
-- **Works with both Microsoft Korean IMEs** — since Ver2.3 the Korean/English check reads the conversion mode instead of the open status (see below).
+- **Made for the new Microsoft Korean IME** — since Ver2.3 the Korean/English check reads the conversion mode instead of the open status (see below).
 
 ## Controls
 
@@ -65,7 +68,7 @@ Any "no" ends the check until the next tick. Apps are matched by window class:
 | Version | Message to the default IME window | Problem |
 |---|---|---|
 | ≤ Ver2.2 | `WM_IME_CONTROL` + `IMC_GETOPENSTATUS (0x005)` | The new Microsoft IME keeps the open status at 1 after switching back to English, so the script kept toggling in creative apps. |
-| Ver2.3 | `WM_IME_CONTROL` + `IMC_GETCONVERSIONMODE (0x001)`, bit `0x1` | Matches the real Korean/English state in both the legacy and the new IME (tested 2026-12-18). |
+| Ver2.3 | `WM_IME_CONTROL` + `IMC_GETCONVERSIONMODE (0x001)`, bit `0x1` | Matches the real Korean/English state in the new Microsoft IME (tested 2026-12-18). |
 
 ## Versions
 
@@ -116,6 +119,9 @@ Compiled `.exe` files and task backups are kept locally and not committed.
 
 # 한국어
 
+> [!WARNING]
+> **이전 버전의 Microsoft IME 사용 금지.** 이 스크립트를 쓰기 전에 Windows 입력기 설정에서 "이전 버전의 Microsoft IME"를 꺼야 합니다.
+
 ## autohotkey-ime-switch는?
 
 Windows용 AutoHotkey v2 스크립트입니다. 로그온할 때 예약 작업으로 시작되며, Caps Lock을 한/영 키로 바꿔 줍니다.
@@ -129,7 +135,7 @@ Windows용 AutoHotkey v2 스크립트입니다. 로그온할 때 예약 작업�
 - **짧게 누르기 (0.4초 미만)** — `VK_HANGUL`과 확장 스캔코드 `E0 38`(`{vk15sc138}`)을 `SendEvent`로 보냅니다. 실제 한/영 키와 가장 비슷하며 Windows Terminal에서도 동작합니다.
 - **길게 누르기 (0.4초 이상)** — Caps Lock을 켜고 끕니다. 한 번 누를 때 한 번만 바뀝니다.
 - **그래픽 프로그램 자동 영문** — 20ms마다 마우스 이동을 확인하고, 활성 창이 목록에 있고 한글 상태이면 한/영을 한 번 보냅니다.
-- **두 Microsoft 한글 입력기 모두 지원** — Ver2.3부터 한/영 판정에 열림 상태 대신 변환 모드를 읽습니다(아래 참고).
+- **새 Microsoft 한글 입력기 기준** — Ver2.3부터 한/영 판정에 열림 상태 대신 변환 모드를 읽습니다(아래 참고).
 
 ## 조작 방법
 
@@ -168,7 +174,7 @@ flowchart LR
 | 버전 | 기본 IME 창에 보내는 메시지 | 문제 |
 |---|---|---|
 | Ver2.2 이하 | `WM_IME_CONTROL` + `IMC_GETOPENSTATUS (0x005)` | 새 Microsoft IME는 영문으로 돌아가도 열림 상태가 1로 남아, 그래픽 프로그램에서 한/영이 계속 뒤집혔습니다. |
-| Ver2.3 | `WM_IME_CONTROL` + `IMC_GETCONVERSIONMODE (0x001)`, `0x1` 비트 | 이전 버전 IME와 새 IME 모두에서 실제 한/영과 일치합니다(2026-12-18 시험). |
+| Ver2.3 | `WM_IME_CONTROL` + `IMC_GETCONVERSIONMODE (0x001)`, `0x1` 비트 | 새 Microsoft IME에서 실제 한/영과 일치합니다(2026-12-18 시험). |
 
 ## 버전
 
